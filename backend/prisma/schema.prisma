@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String    @id @default(cuid())
+  email           String?   @unique
+  password        String?
+  walletAddress   String?   @unique
+  name            String?
+  createdAt       DateTime  @default(now())
+  
+  sentInvoices      Invoice[] @relation("payer")
+  receivedInvoices  Invoice[] @relation("payee")
+  subscriptions     Subscription[]
+  integrations      Integration[]
+  clients           Client[]
+}
+
+model Client {
+  id            String   @id @default(cuid())
+  ownerId       String
+  name          String
+  email         String?
+  company       String?
+  walletAddress String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  owner         User     @relation(fields: [ownerId], references: [id])
+}
+
+model Invoice {
+  id             String        @id @default(cuid())
+  invoiceId      Int?          @unique  // On-chain NFT ID
+  amount         String        // Wei amount as string
+  token          String        // Token address
+  payerId        String
+  payeeId        String
+  dueDate        DateTime
+  lateFeeRate    Int           // Basis points per day
+  status         InvoiceStatus @default(UNPAID)
+  paymentMode    PaymentMode
+  metadataURI    String?
+  ipfsHash       String?       // IPFS CID for metadata
+  escrowFunded   Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  paidAt         DateTime?
+  
+  payer          User          @relation("payer", fields: [payerId], references: [id])
+  payee          User          @relation("payee", fields: [payeeId], references: [id])
+  trigger        Trigger?
+  transactions   Transaction[]
+  items          InvoiceItem[]
+  description    String?
+}
+
+model InvoiceItem {
+  id          String   @id @default(cuid())
+  invoiceId   String
+  description String
+  quantity    Int      @default(1)
+  rate        String   // Cost per unit (wei or decimal string)
+  amount      String   // Total for this line (qty * rate)
+  
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+}
+
+enum InvoiceStatus {
+  UNPAID
+  PAID
+  CANCELLED
+  DISPUTED
+}
+
+enum PaymentMode {
+  PAY_NOW
+  ALLOWANCE
+  ESCROW
+}
+
+model Trigger {
+  id                  String      @id @default(cuid())
+  invoiceId           String      @unique
+  type                TriggerType
+  platform            String      // "github", "monday", etc.
+  
+  // GitHub
+  repo                String?
+  prNumber            Int?
+  
+  // Monday.com
+  boardId             String?
+  itemId              String?
+  targetStatus        String?
+  
+  // Time-based
+  scheduledDate       DateTime?
+  
+  // AI Verification
+  enableAIVerification Boolean    @default(false)
+  aiScore              Int?
+  aiAnalysis           Json?
+  
+  invoice             Invoice     @relation(fields: [invoiceId], references: [id])
+  createdAt           DateTime    @default(now())
+}
+
+enum TriggerType {
+  GITHUB_PR_MERGED
+  MONDAY_TASK_DONE
+  JIRA_ISSUE_RESOLVED
+  TIME_BASED
+  MANUAL_APPROVAL
+}
+
+model Integration {
+  id            String   @id @default(cuid())
+  userId        String
+  platform      String
+  accessToken   String   // Encrypted
+  refreshToken  String?  // Encrypted
+  expiresAt     DateTime?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+  
+  user          User     @relation(fields: [userId], references: [id])
+  
+  @@unique([userId, platform])
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  invoiceId   String
+  txHash      String   @unique
+  type        String   // "MINT", "PAYMENT", "ESCROW_FUND", "ESCROW_RELEASE"
+  status      String   // "PENDING", "CONFIRMED", "FAILED"
+  createdAt   DateTime @default(now())
+  
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+}
+
+model Subscription {
+  id          String    @id @default(cuid())
+  payeeId     String
+  payerAddr   String    // Address of the user paying (Wallet Address)
+  token       String
+  amount      String
+  frequency   String    // WEEKLY, MONTHLY, MINUTELY
+  nextRunDate DateTime
+  isActive    Boolean   @default(true)
+  isApproved  Boolean   @default(false)  // True when client has approved allowance
+  createdAt   DateTime  @default(now())
+  
+  payee       User      @relation(fields: [payeeId], references: [id])
+}

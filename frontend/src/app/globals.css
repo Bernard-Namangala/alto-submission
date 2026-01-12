@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/* ========================================
+   ALTO DESIGN SYSTEM - WILLOW INSPIRED
+   ======================================== */
+
+:root {
+    /* Primary Colors */
+    --color-primary: #4443AA;
+    /* Willow Indigo */
+    --color-primary-hover: #37368E;
+    --color-heading: #373667;
+    /* Deep Navy */
+    --color-text: #5A5A82;
+    /* Soft Purple-Grey Text */
+
+    /* Backgrounds */
+    --bg-page: #FFFFFF;
+    --bg-secondary: #F6F6FF;
+    /* Very light lavender */
+    --bg-card: #FFFFFF;
+
+    /* Accents (Pastels) */
+    --accent-purple: #EBD2FF;
+    --accent-orange: #FFEED5;
+    --accent-teal: #E3FFFE;
+    --accent-blue: #D6EFFF;
+
+    /* Gradients */
+    --gradient-glow: radial-gradient(circle at 50% 50%, rgba(100, 100, 255, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+
+    /* Spacing */
+    --nav-height: 80px;
+    --container-max: 1200px;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px rgba(68, 67, 170, 0.08);
+    --shadow-card: 0 10px 40px rgba(55, 54, 103, 0.06);
+
+    /* Radius */
+    --radius-pill: 9999px;
+    --radius-card: 32px;
+    --radius-sm: 12px;
+}
+
+html,
+body {
+    background-color: var(--bg-page);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Navbar - Floating Pill */
+.nav-pill {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-pill);
+    padding: 10px 16px;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 90%;
+    max-width: 900px;
+    /* Increased max-width */
+    margin: 32px auto;
+    position: sticky;
+    top: 32px;
+    z-index: 999;
+    transition: all 0.3s ease;
+}
+
+.nav-item {
+    padding: 8px 20px;
+    color: var(--color-heading);
+    font-weight: 500;
+    font-size: 15px;
+    border-radius: var(--radius-pill);
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+    background: rgba(0, 0, 0, 0.03);
+    color: var(--color-primary);
+}
+
+/* New Footer "Fun" Styles */
+.footer-fun {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--color-primary);
+    color: white;
+    padding: 14px 32px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(68, 67, 170, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(68, 67, 170, 0.3);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--color-heading);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 14px 32px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--bg-secondary);
+}
+
+/* Hero Section */
+.hero-glow {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140%;
+    height: 1000px;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(200, 200, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Cards */
+.willow-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-card);
+    padding: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: none;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.willow-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(68, 67, 170, 0.4);
+    box-shadow: none;
+}
+
+/* Utilities */
+.text-balance {
+    text-wrap: balance;
+}
+
+.container-custom {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.badge-pill {
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.badge-purple {
+    background: var(--accent-purple);
+    color: #6B4E85;
+}
+
+.badge-orange {
+    background: var(--accent-orange);
+    color: #9E6523;
+}
+
+.badge-teal {
+    background: var(--accent-teal);
+    color: #2D7A78;
+}
+
+.section-spacing {
+    padding: 120px 0;
+}
